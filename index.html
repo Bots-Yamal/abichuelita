@@ -1,0 +1,927 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abichuelita ♡ | Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream: #f7f1e8;
+  --white: #fffaf4;
+  --beige: #eadccc;
+  --coffee: #80634e;
+  --brown: #49382d;
+  --muted: #a38b76;
+  --pink: #d7b7ad;
+  --shadow: 0 12px 35px rgba(73,56,45,.09);
+}
+
+/* BASE */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 35px;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--brown);
+  background: var(--cream);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* FONDO */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(rgba(247,241,232,.78), rgba(247,241,232,.84)),
+    url("https://i.ibb.co/nsGJkvjR/c3c119cc017a6840ec81e605012e049c.jpg")
+    center/cover no-repeat;
+  transform: scale(1.03);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 35%,
+    rgba(255,255,255,.28),
+    transparent 70%
+  );
+}
+
+/* DECORACIONES */
+
+.decorations {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.deco {
+  position: absolute;
+  color: var(--coffee);
+  opacity: .35;
+  animation: float 5s ease-in-out infinite,
+             softGlow 3s ease-in-out infinite alternate;
+  user-select: none;
+}
+
+.deco:nth-child(1) { top: 12%; left: 5%; font-size: 27px; }
+.deco:nth-child(2) { top: 24%; right: 7%; font-size: 19px; animation-delay: .8s; }
+.deco:nth-child(3) { top: 48%; left: 3%; font-size: 22px; animation-delay: 1.5s; }
+.deco:nth-child(4) { top: 68%; right: 5%; font-size: 28px; animation-delay: .5s; }
+.deco:nth-child(5) { top: 85%; left: 9%; font-size: 18px; animation-delay: 1.2s; }
+.deco:nth-child(6) { top: 8%; right: 20%; font-size: 16px; animation-delay: 2s; }
+.deco:nth-child(7) { top: 38%; right: 15%; font-size: 21px; animation-delay: 1s; }
+.deco:nth-child(8) { top: 78%; left: 22%; font-size: 20px; animation-delay: 1.8s; }
+.deco:nth-child(9) { top: 56%; right: 25%; font-size: 16px; animation-delay: .4s; }
+.deco:nth-child(10) { top: 91%; right: 15%; font-size: 23px; animation-delay: 1.4s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-17px) rotate(7deg); }
+}
+
+@keyframes softGlow {
+  from { opacity: .2; }
+  to { opacity: .55; }
+}
+
+/* CONTENEDOR */
+
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* HEADER */
+
+header {
+  text-align: center;
+  padding: 48px 0 25px;
+  animation: fadeDown 1s ease both;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 43px;
+  color: var(--brown);
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+
+/* NAVEGACIÓN */
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 27px auto 0;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--coffee);
+  background: rgba(255,250,244,.72);
+  border: 1px solid rgba(128,99,78,.12);
+  border-radius: 30px;
+  padding: 11px 20px;
+  font-size: 13px;
+  transition: .3s ease;
+}
+
+nav a:hover,
+nav a.active {
+  background: var(--coffee);
+  color: white;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(128,99,78,.18);
+}
+
+/* SECCIONES */
+
+section {
+  padding: 65px 0;
+  scroll-margin-top: 25px;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  font-weight: 600;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 9px;
+}
+
+.heading-decoration {
+  color: var(--pink);
+  letter-spacing: 8px;
+  margin-top: 12px;
+  animation: decorationPulse 3s ease-in-out infinite;
+}
+
+@keyframes decorationPulse {
+  0%, 100% { opacity: .55; letter-spacing: 8px; }
+  50% { opacity: 1; letter-spacing: 12px; }
+}
+
+/* INICIO */
+
+.hero {
+  min-height: 430px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.hero-small {
+  color: var(--coffee);
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  animation: fadeUp 1s ease both;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 7vw, 70px);
+  line-height: 1.15;
+  margin: 17px 0;
+  animation: titleEnter 1.2s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.hero-title span {
+  color: var(--coffee);
+  font-style: italic;
+}
+
+.hero-description {
+  max-width: 590px;
+  color: #806e60;
+  line-height: 1.9;
+  font-size: 15px;
+  animation: fadeUp 1.3s ease both;
+}
+
+.hero-bow {
+  font-size: 34px;
+  margin-top: 25px;
+  color: var(--pink);
+  animation: bowBounce 3s ease-in-out infinite;
+}
+
+@keyframes bowBounce {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-9px) rotate(8deg); }
+}
+
+@keyframes titleEnter {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* TARJETAS */
+
+.card {
+  background: rgba(255,250,244,.82);
+  border: 1px solid rgba(128,99,78,.12);
+  border-radius: 22px;
+  padding: 32px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+  transition: transform .4s ease, box-shadow .4s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 40px rgba(73,56,45,.13);
+}
+
+/* SOBRE MÍ */
+
+.about-card {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+}
+
+.about-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  margin-bottom: 18px;
+}
+
+.about-card p {
+  color: #766455;
+  line-height: 2;
+  font-size: 14px;
+}
+
+.tags {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.tag {
+  background: #f1e5d9;
+  color: var(--coffee);
+  border-radius: 30px;
+  padding: 9px 15px;
+  font-size: 12px;
+  transition: .3s ease;
+}
+
+.tag:hover {
+  background: var(--coffee);
+  color: white;
+  transform: translateY(-3px);
+}
+
+/* EXPERIENCIAS */
+
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.experience-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform .4s ease,
+              box-shadow .4s ease,
+              border-color .4s ease;
+}
+
+.experience-card::before {
+  content: "୨୧";
+  position: absolute;
+  right: 18px;
+  top: 12px;
+  font-size: 22px;
+  color: var(--pink);
+  opacity: .7;
+}
+
+.experience-card:hover {
+  transform: translateY(-9px) scale(1.015);
+  border-color: rgba(128,99,78,.35);
+}
+
+.experience-role {
+  display: inline-block;
+  color: var(--coffee);
+  background: #f1e5d9;
+  border-radius: 20px;
+  padding: 7px 13px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.experience-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+
+.experience-card p {
+  color: #806e60;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.experience-card .experience-detail {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* CONTACTO */
+
+.contact-card {
+  max-width: 700px;
+  margin: auto;
+  text-align: center;
+}
+
+.contact-card p {
+  color: #806e60;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.discord-name {
+  display: inline-block;
+  margin: 22px 0;
+  background: #f1e5d9;
+  color: var(--coffee);
+  padding: 13px 23px;
+  border-radius: 30px;
+  font-weight: 700;
+  letter-spacing: .5px;
+}
+
+.copy-button {
+  display: block;
+  margin: auto;
+  border: none;
+  background: var(--coffee);
+  color: white;
+  padding: 13px 25px;
+  border-radius: 30px;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.copy-button:hover {
+  background: var(--brown);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(128,99,78,.18);
+}
+
+#copyMessage {
+  margin-top: 15px;
+  color: var(--coffee);
+  font-size: 12px;
+  min-height: 18px;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 35px 15px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+footer span {
+  color: var(--pink);
+}
+
+/* APARICIÓN AL HACER SCROLL */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity 1s ease,
+    transform 1s cubic-bezier(.2,.8,.2,1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ANIMACIÓN ADICIONAL */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* PC */
+
+@media (min-width: 1000px) {
+  .container {
+    width: min(1180px, 86%);
+  }
+
+  header {
+    padding-top: 60px;
+  }
+
+  .logo {
+    font-size: 52px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+  }
+
+  nav {
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  nav a {
+    padding: 13px 25px;
+    font-size: 14px;
+  }
+
+  section {
+    padding: 85px 0;
+  }
+
+  .hero {
+    min-height: 510px;
+  }
+
+  .hero-title {
+    font-size: 78px;
+  }
+
+  .hero-description {
+    font-size: 17px;
+    max-width: 680px;
+  }
+
+  .section-heading h2 {
+    font-size: 42px;
+  }
+
+  .section-heading p {
+    font-size: 15px;
+  }
+
+  .card {
+    padding: 42px;
+    border-radius: 26px;
+  }
+
+  .about-card {
+    max-width: 950px;
+  }
+
+  .about-card p {
+    font-size: 16px;
+  }
+
+  .experience-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  .experience-card h3 {
+    font-size: 27px;
+  }
+
+  .experience-card p {
+    font-size: 15px;
+  }
+
+  .experience-card .experience-detail {
+    font-size: 13px;
+  }
+
+  .contact-card p {
+    font-size: 16px;
+  }
+}
+
+/* TABLETS Y CELULARES */
+
+@media (max-width: 700px) {
+  .container {
+    width: 91%;
+  }
+
+  header {
+    padding-top: 35px;
+  }
+
+  .logo {
+    font-size: 35px;
+  }
+
+  .subtitle {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+  }
+
+  nav {
+    gap: 8px;
+  }
+
+  nav a {
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+
+  section {
+    padding: 48px 0;
+  }
+
+  .hero {
+    min-height: 350px;
+  }
+
+  .hero-title {
+    font-size: 43px;
+  }
+
+  .hero-description {
+    font-size: 13px;
+  }
+
+  .section-heading h2 {
+    font-size: 29px;
+  }
+
+  .experience-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 25px 21px;
+  }
+
+  .about-card p {
+    font-size: 13px;
+  }
+
+  .experience-card h3 {
+    font-size: 21px;
+  }
+
+  .deco:nth-child(3),
+  .deco:nth-child(7),
+  .deco:nth-child(9) {
+    display: none;
+  }
+}
+
+/* MOVIMIENTO REDUCIDO */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="decorations" aria-hidden="true">
+  <span class="deco">୨୧</span>
+  <span class="deco">✦</span>
+  <span class="deco">♡</span>
+  <span class="deco">୨୧</span>
+  <span class="deco">✧</span>
+  <span class="deco">♡</span>
+  <span class="deco">✦</span>
+  <span class="deco">୨୧</span>
+  <span class="deco">✧</span>
+  <span class="deco">♡</span>
+</div>
+
+<div class="container">
+
+<header>
+  <h1 class="logo">Abichuelita ♡</h1>
+  <p class="subtitle">My little corner of the internet</p>
+
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="#experiencias">Experiencias</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+  <p class="hero-small">୨୧ Bienvenid@ a mi espacio ୨୧</p>
+
+  <h2 class="hero-title">
+    Un pequeño lugar<br>
+    <span>sobre mí ♡</span>
+  </h2>
+
+  <p class="hero-description">
+    Desarrollo, administración y creatividad.
+    Un espacio donde comparto un poquito de mi experiencia
+    y mi recorrido dentro de las comunidades digitales.
+  </p>
+
+  <div class="hero-bow">୨୧</div>
+</section>
+
+<section id="sobre-mi">
+  <div class="section-heading reveal">
+    <h2>Sobre mí</h2>
+    <p>Un poquito sobre quién soy</p>
+    <div class="heading-decoration">♡ ✧ ♡</div>
+  </div>
+
+  <div class="card about-card reveal">
+    <h3>¡Hola! Soy Abichuela ♡</h3>
+
+    <p>
+      Me interesa el desarrollo, la administración y la configuración
+      de comunidades digitales, especialmente en Discord y Minecraft.
+      <br><br>
+      Cuento con experiencia en el área de staff, moderación,
+      gestión de comunidades, resolución de problemas y coordinación
+      de equipos.
+      <br><br>
+      Me gusta participar en el desarrollo de proyectos, crear
+      sistemas personalizados y ayudar a construir espacios digitales
+      agradables, organizados y bien gestionados.
+      <br><br>
+      Me considero una persona responsable, creativa y comprometida,
+      con muchas ganas de aprender, mejorar y seguir adquiriendo
+      experiencia.
+    </p>
+
+    <div class="tags">
+      <span class="tag">Desarrollo</span>
+      <span class="tag">Administración</span>
+      <span class="tag">Discord</span>
+      <span class="tag">Minecraft</span>
+      <span class="tag">Moderación</span>
+      <span class="tag">Creatividad</span>
+    </div>
+  </div>
+</section>
+
+<section id="experiencias">
+  <div class="section-heading reveal">
+    <h2>Mis experiencias</h2>
+    <p>Mi recorrido en diferentes comunidades</p>
+    <div class="heading-decoration">୨୧ ✦ ୨୧</div>
+  </div>
+
+  <div class="experience-grid">
+
+    <article class="card experience-card">
+      <span class="experience-role">T-Mod</span>
+      <h3>Nautic Bedrock</h3>
+      <p>
+        Experiencia en un servidor de aproximadamente 65.000 miembros,
+        participando en tareas de seguridad y moderación.
+      </p>
+      <p class="experience-detail">
+        Detección de hackers, aplicación de sanciones y atención de tickets.
+      </p>
+    </article>
+
+    <article class="card experience-card">
+      <span class="experience-role">SrCoordinadora</span>
+      <h3>Comunidad de Discord</h3>
+      <p>
+        Participación en la coordinación del equipo y en la gestión
+        de diferentes situaciones de la comunidad.
+      </p>
+      <p class="experience-detail">
+        Gestión de alianzas, atención de tickets y doble promoción.
+      </p>
+    </article>
+
+    <article class="card experience-card">
+      <span class="experience-role">Helper</span>
+      <h3>Comunidad de Discord</h3>
+      <p>
+        Apoyo a los miembros y colaboración para mantener el orden
+        dentro de los chats generales.
+      </p>
+      <p class="experience-detail">
+        Atención de tickets y reporte de situaciones que requieren
+        sanciones por parte de superiores.
+      </p>
+    </article>
+
+    <article class="card experience-card">
+      <span class="experience-role">Developer</span>
+      <h3>iKorex Network</h3>
+      <p>
+        Participación en el área de desarrollo del servidor,
+        colaborando en distintas tareas técnicas.
+      </p>
+      <p class="experience-detail">
+        Creación de comandos y otras tareas de desarrollo
+        y gestión del servidor.
+      </p>
+    </article>
+
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="section-heading reveal">
+    <h2>Contacto</h2>
+    <p>¿Querés comunicarte conmigo?</p>
+    <div class="heading-decoration">♡ ୨୧ ♡</div>
+  </div>
+
+  <div class="card contact-card reveal">
+    <p>
+      Podés encontrarme en Discord.
+      ¡Será un gusto conectar y compartir ideas!
+    </p>
+
+    <div class="discord-name" id="discordName">abbys4171</div>
+
+    <button class="copy-button" onclick="copyDiscord()">
+      Copiar usuario ♡
+    </button>
+
+    <p id="copyMessage" aria-live="polite"></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Hecho con cariño <span>♡</span> · Abichuelita
+  <br>
+  <span>୨୧</span>
+</footer>
+
+</div>
+
+<script>
+/* REVELAR ELEMENTOS AL DESPLAZARSE */
+
+const revealElements = document.querySelectorAll(
+  ".reveal, .experience-card"
+);
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.12
+});
+
+revealElements.forEach((element, index) => {
+  element.style.transitionDelay = `${(index % 4) * 100}ms`;
+  element.classList.add("reveal");
+  observer.observe(element);
+});
+
+/* COPIAR DISCORD */
+
+async function copyDiscord() {
+  const username = "abbys4171";
+  const message = document.getElementById("copyMessage");
+
+  try {
+    await navigator.clipboard.writeText(username);
+    message.textContent = "¡Usuario copiado correctamente! ♡";
+  } catch (error) {
+    message.textContent = "Usuario: " + username;
+  }
+}
+
+/* NAVEGACIÓN ACTIVA SEGÚN LA SECCIÓN */
+
+const sections = document.querySelectorAll("main section[id]");
+const navLinks = document.querySelectorAll("nav a");
+
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      navLinks.forEach((link) => {
+        link.classList.toggle(
+          "active",
+          link.getAttribute("href") === "#" + entry.target.id
+        );
+      });
+    }
+  });
+}, {
+  threshold: 0.35
+});
+
+sections.forEach((section) => {
+  sectionObserver.observe(section);
+});
+
+/* MOVIMIENTO DEL RATÓN EN PC */
+
+if (window.matchMedia("(pointer: fine)").matches) {
+  document.addEventListener("mousemove", (event) => {
+    document.documentElement.style.setProperty(
+      "--mouse-x",
+      `${event.clientX}px`
+    );
+
+    document.documentElement.style.setProperty(
+      "--mouse-y",
+      `${event.clientY}px`
+    );
+  });
+}
+</script>
+
+</body>
+</html>
